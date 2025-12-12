@@ -1,0 +1,148 @@
+/* =============================================================================
+   Mode Visualizer - Premium Design
+============================================================================= */
+
+.mode-visualizer {
+  width: 100%;
+  padding: 20px 8px;
+  background: var(--bg-tertiary);
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+}
+
+.mode-viz {
+  width: 100%;
+  height: auto;
+  max-height: 180px;
+  display: block;
+}
+
+/* Nodes */
+.persona-node {
+  fill: var(--bg-elevated);
+  stroke: var(--accent-blue);
+  stroke-width: 2;
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.persona-node.small {
+  stroke-width: 1.5;
+}
+
+.persona-node.debate {
+  stroke: var(--accent-purple);
+}
+
+.persona-node.specialist {
+  stroke: var(--accent-green);
+}
+
+.chairman-node {
+  fill: var(--bg-elevated);
+  stroke: var(--accent-gold);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 12px rgba(232, 185, 35, 0.4));
+}
+
+/* Text */
+.node-text {
+  font-size: 16px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+.node-text.small {
+  font-size: 12px;
+}
+
+.viz-label {
+  font-size: 10px;
+  fill: var(--text-muted);
+  font-family: var(--font-body);
+  text-anchor: middle;
+  font-weight: 500;
+}
+
+.viz-label.small {
+  font-size: 9px;
+}
+
+/* Lines */
+.connection-line {
+  stroke: var(--accent-gold);
+  stroke-width: 1.5;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.connection-line.mesh {
+  stroke: var(--accent-purple);
+  stroke-dasharray: 4 4;
+  animation: dashFlow 20s linear infinite;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.connection-line.tree {
+  stroke: var(--accent-green);
+  opacity: 0.6;
+}
+
+.connection-line.tree-return {
+  stroke: var(--accent-gold);
+  opacity: 0.7;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.arrow-line {
+  stroke: var(--accent-gold);
+  stroke-width: 2;
+  opacity: 0.6;
+}
+
+/* Hover Animation */
+.mode-visualizer:hover .connection-line {
+  opacity: 0.8;
+}
+
+.mode-visualizer:hover .persona-node {
+  filter: drop-shadow(0 2px 8px rgba(59, 130, 246, 0.4));
+}
+
+.mode-visualizer:hover .chairman-node {
+  filter: drop-shadow(0 0 16px rgba(232, 185, 35, 0.5));
+}
+
+/* Pulse animation for idle state */
+@keyframes nodePulse {
+  0%, 100% { 
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  }
+  50% { 
+    filter: drop-shadow(0 2px 8px rgba(59, 130, 246, 0.3));
+  }
+}
+
+.persona-node {
+  animation: nodePulse 4s ease-in-out infinite;
+}
+
+@keyframes chairmanPulse {
+  0%, 100% { 
+    filter: drop-shadow(0 0 12px rgba(232, 185, 35, 0.4));
+  }
+  50% { 
+    filter: drop-shadow(0 0 20px rgba(232, 185, 35, 0.6));
+  }
+}
+
+.chairman-node {
+  animation: chairmanPulse 3s ease-in-out infinite;
+}

@@ -1,0 +1,246 @@
+/* =============================================================================
+   Workflow Diagram Styles
+============================================================================= */
+
+.workflow-diagram {
+  background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  padding: 32px;
+  margin: 24px 0;
+}
+
+.workflow-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.workflow-header h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: var(--text-primary);
+}
+
+.workflow-header p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Stages Layout */
+.workflow-stages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.workflow-stages.vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.workflow-stage {
+  flex: 1;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  position: relative;
+}
+
+.workflow-stage.compact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  padding: 20px;
+}
+
+.stage-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.workflow-stage.compact .stage-badge {
+  min-width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  font-size: 14px;
+}
+
+.stage-badge.stage-1 {
+  background: var(--accent-blue);
+}
+
+.stage-badge.stage-2 {
+  background: var(--accent-purple);
+}
+
+.stage-badge.stage-3 {
+  background: var(--accent-gold);
+}
+
+.stage-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.workflow-stage h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: var(--text-primary);
+}
+
+.workflow-stage p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0 0 16px 0;
+}
+
+.stage-content {
+  flex: 1;
+}
+
+.stage-content h4 {
+  margin: 0 0 4px 0;
+}
+
+.stage-content p {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* Stage Visuals */
+.stage-visual {
+  margin-top: 12px;
+}
+
+.model-bubble {
+  display: inline-block;
+  padding: 6px 12px;
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 16px;
+  font-size: 11px;
+  color: var(--accent-blue);
+  margin: 4px;
+}
+
+.review-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.review-item {
+  padding: 6px 10px;
+  background: rgba(139, 92, 246, 0.15);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 8px;
+  font-size: 11px;
+  color: var(--accent-purple);
+}
+
+.synthesis-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chairman-badge {
+  padding: 6px 12px;
+  background: rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 12px;
+  font-size: 11px;
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+.synthesis-content {
+  padding: 10px;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+/* Arrows */
+.workflow-arrow {
+  font-size: 28px;
+  color: var(--accent-gold);
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.workflow-arrow.vertical {
+  text-align: center;
+  font-size: 24px;
+}
+
+/* Footer Benefits */
+.workflow-footer {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.workflow-benefit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.benefit-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: rgba(16, 185, 129, 0.2);
+  border-radius: 50%;
+  color: var(--accent-green);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .workflow-stages {
+    flex-direction: column;
+  }
+  
+  .workflow-arrow {
+    transform: rotate(90deg);
+  }
+  
+  .workflow-footer {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+}
+
